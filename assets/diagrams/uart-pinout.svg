@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1d1d"/><stop offset="1" stop-color="#171717"/></linearGradient>
+ <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#202a31"/><stop offset="1" stop-color="#13191e"/></linearGradient>
+ <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/></filter>
+</defs>
+<rect width="1400" height="760" rx="28" fill="url(#bg)"/>
+<g opacity="0.35" stroke="#ffffff10"><path d="M0 80h1400M0 160h1400M0 240h1400M0 320h1400M0 400h1400M0 480h1400M0 560h1400M0 640h1400M0 720h1400"/><path d="M80 0v760M160 0v760M240 0v760M320 0v760M400 0v760M480 0v760M560 0v760M640 0v760M720 0v760M800 0v760M880 0v760M960 0v760M1040 0v760M1120 0v760M1200 0v760M1280 0v760M1360 0v760"/></g>
+<text x="70" y="74" fill="#e8e8e8" font-size="34" font-weight="700">C201 UART Pinout</text>
+<text x="70" y="108" fill="#a3a3a3" font-size="17">Only 3 wires: GND · TX · RX — 115200 8N1, 3.3V TTL</text>
+<!-- board -->
+<g filter="url(#shadow)">
+ <rect x="70" y="170" width="550" height="440" rx="26" fill="url(#board)" stroke="#3a464f" stroke-width="2"/>
+ <rect x="100" y="200" width="210" height="105" rx="12" fill="#12171b" stroke="#2e3a42"/>
+ <circle cx="145" cy="245" r="13" fill="#2c3a42"/><circle cx="185" cy="245" r="13" fill="#2c3a42"/><circle cx="225" cy="245" r="13" fill="#2c3a42"/>
+ <text x="115" y="285" fill="#7f8c94" font-size="13">C201-MAIN-01A-2</text>
+ <rect x="360" y="200" width="220" height="105" rx="12" fill="#12171b" stroke="#2e3a42"/>
+ <text x="378" y="232" fill="#c7ced2" font-size="14" font-weight="600">SigmaStar SSC372</text>
+ <text x="378" y="256" fill="#7f8c94" font-size="12">ARM Cortex-A7 · 64MB DRAM</text>
+ <text x="378" y="278" fill="#7f8c94" font-size="12">16MB SPI Flash · Linux 5.10</text>
+</g>
+<text x="100" y="350" fill="#e8e8e8" font-size="18" font-weight="700">Board back — UART pads</text>
+<text x="100" y="374" fill="#8f9aa2" font-size="13">3 round gold pads on the PCB (vertical order)</text>
+<!-- pads -->
+<g>
+ <circle cx="500" cy="430" r="22" fill="#c9a24b"/><circle cx="500" cy="430" r="15" fill="#e7c36d"/>
+ <text x="462" y="436" text-anchor="end" fill="#f2f2f2" font-size="19" font-weight="700">GND</text>
+ <text x="462" y="457" text-anchor="end" fill="#8f9aa2" font-size="12">top pad</text>
+ <circle cx="500" cy="515" r="22" fill="#c9a24b"/><circle cx="500" cy="515" r="15" fill="#e7c36d"/>
+ <text x="462" y="521" text-anchor="end" fill="#f2f2f2" font-size="19" font-weight="700">TX</text>
+ <text x="462" y="542" text-anchor="end" fill="#8f9aa2" font-size="12">middle pad · data from camera</text>
+ <circle cx="500" cy="600" r="22" fill="#c9a24b"/><circle cx="500" cy="600" r="15" fill="#e7c36d"/>
+ <text x="462" y="606" text-anchor="end" fill="#f2f2f2" font-size="19" font-weight="700">RX</text>
+ <text x="462" y="627" text-anchor="end" fill="#8f9aa2" font-size="12">bottom pad · data to camera</text>
+</g>
+<!-- adapter -->
+<g filter="url(#shadow)">
+ <rect x="880" y="220" width="450" height="400" rx="26" fill="#232323" stroke="#404040" stroke-width="2"/>
+ <rect x="928" y="252" width="170" height="92" rx="12" fill="#181818" stroke="#3a3a3a"/>
+ <text x="950" y="288" fill="#e8e8e8" font-size="17" font-weight="700">USB-TTL</text>
+ <text x="950" y="312" fill="#a3a3a3" font-size="13">PL2303 / CH340</text>
+ <text x="1130" y="278" fill="#e8e8e8" font-size="14" font-weight="600">3.3V level selected</text>
+ <text x="1130" y="302" fill="#8f9aa2" font-size="13">GND · RXD · TXD</text>
+ <circle cx="910" cy="430" r="14" fill="#c9a24b"/><text x="938" y="436" fill="#f2f2f2" font-size="17" font-weight="700">GND</text>
+ <circle cx="910" cy="515" r="14" fill="#c9a24b"/><text x="938" y="521" fill="#f2f2f2" font-size="17" font-weight="700">RXD</text>
+ <circle cx="910" cy="600" r="14" fill="#c9a24b"/><text x="938" y="606" fill="#f2f2f2" font-size="17" font-weight="700">TXD</text>
+ <text x="1060" y="436" fill="#8f9aa2" font-size="13">↔ camera GND pad</text>
+ <text x="1060" y="521" fill="#8f9aa2" font-size="13">↔ camera TX (middle) pad</text>
+ <text x="1060" y="606" fill="#8f9aa2" font-size="13">↔ camera RX (bottom) pad</text>
+</g>
+<!-- wires -->
+<path d="M522 430 L896 430" stroke="#e8e8e8" stroke-width="5" stroke-linecap="round"/>
+<path d="M522 515 L896 515" stroke="#e8e8e8" stroke-width="5" stroke-linecap="round"/>
+<path d="M522 600 L896 600" stroke="#e8e8e8" stroke-width="5" stroke-linecap="round"/>
+<g font-size="13" font-weight="700">
+ <rect x="636" y="412" width="196" height="36" rx="18" fill="#171717" stroke="#3a3a3a"/><text x="656" y="436" fill="#e8e8e8">GND → GND</text>
+ <rect x="636" y="497" width="196" height="36" rx="18" fill="#171717" stroke="#3a3a3a"/><text x="652" y="521" fill="#e8e8e8">TX → RXD (crossed)</text>
+ <rect x="636" y="582" width="196" height="36" rx="18" fill="#171717" stroke="#3a3a3a"/><text x="652" y="606" fill="#e8e8e8">RX → TXD (crossed)</text>
+</g>
+<!-- warning -->
+<rect x="70" y="662" width="1260" height="58" rx="14" fill="#2b2320" stroke="#6b5341"/>
+<text x="94" y="697" fill="#f0d7a8" font-size="15.5" font-weight="600">⚠ Do not connect VCC — power the camera with its own adapter. Only GND + TX + RX (3.3V TTL). If PL2303 stalls, rebind the driver.</text>
+</svg>

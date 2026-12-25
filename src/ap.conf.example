@@ -1,0 +1,10 @@
+ctrl_interface=/var/run/wpa_supplicant
+network={
+ ssid="c201-wifi"
+ mode=2
+ frequency=2437
+ proto=RSN
+ key_mgmt=WPA-PSK
+ pairwise=CCMP
+ psk="change-me-1234"
+}

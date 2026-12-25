@@ -1,0 +1,21 @@
+# Personal / device-specific files
+src/ap.conf
+src/ip.ulaw
+*.bin
+*.img
+*.sq
+*.o
+*.log
+
+# Local build and tool output
+build/
+dist/
+out/
+__pycache__/
+*.pyc
+
+# System / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

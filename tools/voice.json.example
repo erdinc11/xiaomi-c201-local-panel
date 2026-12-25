@@ -1,0 +1,8 @@
+{
+  "voice": "Daniel",
+  "rate": 260,
+  "setup_no_client": "Setup network active.",
+  "setup_with_client": "Address: one ninety-two dot one sixty-eight dot one dot one.",
+  "address_word": "Address",
+  "digits": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+}

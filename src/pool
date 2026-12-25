@@ -1,0 +1,9 @@
+interface wlan0
+start 192.168.1.10
+end 192.168.1.24
+max_leases 15
+lease_file /tmp/leases
+pidfile /tmp/c201-pool.pid
+option subnet 255.255.255.0
+option router 192.168.1.1
+option lease 600

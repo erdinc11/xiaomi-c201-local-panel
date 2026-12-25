@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171717"><title>C201 · Camera</title>
+<style>
+:root{color-scheme:dark;--b:#171717;--hi:#e8e8e8;--t:#f2f2f2;--m:#a3a3a3;--s:#fff2;--p:#1e1e1e;--i:#282828}*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:15px/1.4 system-ui,sans-serif;color:var(--t);background:#191919;min-height:100dvh}button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;background:var(--i);min-height:44px}button,select{cursor:pointer;font-weight:550}button{padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;user-select:none}button:disabled{opacity:.48;cursor:wait}button:hover{background:#343434}button.on,.primary,.primary:hover{background:var(--hi);color:var(--b)}:focus-visible{outline:3px solid var(--hi);outline-offset:2px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}h1,h2,p{margin:0}h1{font-size:clamp(22px,2.7vw,32px);letter-spacing:-.045em;font-weight:620}h2{font-size:16px;letter-spacing:-.025em;font-weight:600}small,.sub{font-size:12px;color:var(--m)}.row,header,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px}.group,.brand,.status{display:flex;align-items:center;gap:8px}main{width:min(1340px,94vw);margin:auto;padding:0 0 14px}header{height:52px;border-bottom:1px solid var(--s)}.brand{font-size:18px;letter-spacing:-.5px;font-weight:650}.logo{width:32px;height:32px;display:grid;place-items:center;background:var(--hi);color:var(--b);border-radius:10px}.address{color:var(--m);font-size:12px}.address svg{color:var(--hi)}.intro{margin:12px 0 10px}.eyebrow{font-size:10px;letter-spacing:.15em;font-weight:700;color:var(--hi);margin-bottom:3px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:14px;align-items:start}.panel,.viewer{border-radius:18px;background:var(--p);border:1px solid var(--s);overflow:hidden}.viewer{position:relative;display:flex;flex-direction:column}.picture{background:#111;display:grid;position:relative;aspect-ratio:16/9;place-items:center;overflow:hidden}.picture img{position:absolute;width:100%;height:100%;object-fit:contain}.picture img:not([src]){display:none}.status,.clock{font-size:11px;position:absolute;top:10px;background:#171717e6;border:1px solid #fff3;border-radius:20px;padding:4px 9px;font-weight:600}.status{left:10px}.status:before{content:'';width:7px;height:7px;background:#8a8a8a;border-radius:50%}.live:before{background:var(--hi);box-shadow:0 0 8px #fff9}.clock{right:10px;font-variant-numeric:tabular-nums}.tools{padding:8px 11px}.tools button{min-width:42px;padding:0 10px}.panel{padding:14px}.panel h2{display:flex;gap:8px;align-items:center}.panel h2 svg{color:var(--hi)}.pad{margin:8px auto 3px;display:grid;grid-template-columns:repeat(3,1fr);width:170px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#222 25%,#2d2d2d 26%,#242424 67%,#363636);border:1px solid #3a3a3a;overflow:hidden}.pad button{padding:0;background:none;border-radius:50%}.pad button:is(:hover,.active){background:#fff2;color:var(--hi)}.pad svg{width:22px;height:22px}.pad span{display:grid;place-items:center;border-radius:50%;color:var(--hi);background:#191919}.hint{text-align:center;margin:5px auto 0;font-size:12px}.divider{border-top:1px solid var(--s);margin:10px 0}.modes{display:flex;gap:3px;background:#131313;border-radius:14px;padding:3px;margin-top:7px}.modes button{flex:1;flex-direction:column;gap:2px;background:none;font-size:11px;min-height:46px;padding:4px 0;color:var(--m)}.modes button.on{color:var(--hi);background:#2f2f2f;box-shadow:inset 0 0 0 1px #fff3}.modeLabel{font-size:12px;color:var(--m)}.lamp{width:100%;margin-top:6px;min-height:36px;font-size:12px}select{width:100%;padding:0 10px;margin-top:5px;border:1px solid var(--s)}footer{margin:6px 4px 0;font-size:12px;color:var(--m)}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:#f2f2f2;color:var(--b);padding:11px 18px;border-radius:13px;font-weight:550;z-index:9}#connecting{z-index:1;color:#b5b5b5;text-align:center;padding:10px 14px;background:#171717ee;border-radius:12px;max-width:90%}.viewer:fullscreen,.viewer.full{display:flex;flex-direction:column;width:100%;height:100dvh;border-radius:0;border:0;background:#000;position:fixed;inset:0;z-index:5}.viewer:is(:fullscreen,.full) .picture{flex:1;aspect-ratio:auto}#setup{width:min(100%,470px);margin:20px auto}.setupTitle{margin-bottom:14px}.setupTitle p{margin-top:5px;color:var(--m)}#mute{width:100%;margin:0 0 12px;color:var(--hi);background:#292929}.net{display:flex;width:100%;margin:4px 0;padding:10px;justify-content:flex-start;text-align:left;border:1px solid transparent}.net span{overflow-wrap:anywhere;flex:1}.net small{white-space:nowrap}.net.selected{background:#2c2c2c;color:var(--hi);border-color:#fff4}label{display:block;margin:10px 0 4px;font-size:13px;color:#d4d4d4}input{width:100%;padding:0 12px;min-height:42px;font-size:15px;border:1px solid var(--s)}.pw{position:relative}.pw input{padding-right:50px}.pw button{position:absolute;right:2px;top:2px;background:none}#join{width:100%;margin-top:10px;min-height:44px}#message{color:#d4d4d4;margin-top:7px;font-size:13px}.setupTitle .eyebrow{margin-bottom:7px}#nets{margin-top:7px;max-height:170px;overflow:auto}#nets:empty:after{content:"No networks found.";color:var(--m)}[hidden]{display:none!important}
+@media(min-width:931px){html,body{overflow:hidden}main{height:100dvh;display:flex;flex-direction:column;width:min(1400px,94vw);padding:0 0 4px}header{height:42px;flex:none}#monitor{flex:1;min-height:0;display:flex;flex-direction:column}.intro{margin:3px 0 6px;flex:none}.layout{flex:1;min-height:0;gap:12px;align-items:stretch}.viewer{height:100%;min-height:0}.picture{flex:1;min-height:0;aspect-ratio:auto}.tools{flex:none}.panel{padding:10px 14px;min-height:0;display:flex;flex-direction:column;justify-content:center}.pad{width:clamp(112px,21vh,168px);margin:4px auto 2px}.divider{margin:6px 0}footer{flex:none;margin:2px 4px 0}#setup{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;width:min(100%,460px);margin:0 auto;overflow:hidden}.setupTitle{margin-bottom:6px;flex:none}#form{padding:10px 14px;display:flex;flex-direction:column;overflow:hidden;min-height:0}#mute{margin-bottom:6px;min-height:32px}#nets{max-height:84px}.net{margin:2px 0;padding:6px 9px;min-height:32px}}
+@media(max-width:930px){.layout{grid-template-columns:1fr}.panel#controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ptz{grid-row:span 2}.divider{display:none}.intro{margin:12px 0 10px}}
+@media(max-width:590px){main{width:calc(100% - 24px)}header{height:50px}.address{font-size:11px}.brand{font-size:17px}.logo{width:30px;height:30px}.layout{gap:12px}.panel,.viewer{border-radius:16px}.panel{padding:13px}.panel#controls{grid-template-columns:1fr;gap:14px}.ptz{grid-row:auto}.tools{padding:8px;gap:4px}.tools button{padding:0 9px}.tools span{display:none}.status,.clock{top:8px;padding:4px 8px}.clock{right:8px}.status{left:8px}.pad{width:156px;margin:8px auto 0}.hint{display:none}#setup{margin:16px auto}}
+</style>
+<main>
+<header><div class="brand"><span class="logo" data-icon="lens"></span>C201</div><div class="group address"><i data-icon="wifi" class="group"></i><span id="address"></span></div></header>
+<section id="monitor" hidden>
+<div class="intro row"><div><div class="eyebrow">LOCAL CAMERA</div><h1>Live view</h1></div><button id="reload" data-icon="refresh" aria-label="Refresh stream" title="Refresh"></button></div>
+<div class="layout"><section class="viewer" id="viewer">
+<div class="picture"><img id="video" alt="Camera view"><div id="connecting">Waiting for video…</div><span id="badge" class="status">Connecting</span><span class="clock" id="clock"></span></div>
+<div class="tools"><div class="group"><button id="audio" data-icon="silent" aria-label="Turn sound on"><span>Sound off</span></button><button id="snap" class="primary" data-icon="camera" aria-label="Take photo"><span>Take photo</span></button></div><div class="group"><small id="quality"></small><button id="expand" data-icon="expand" aria-label="Fullscreen"></button></div></div>
+</section>
+<aside class="panel" id="controls">
+<section class="ptz"><h2 data-icon="move">Camera direction</h2>
+<div class="pad"><b></b><button aria-label="Up" data-dir="2" data-icon="up"></button><b></b><button aria-label="Left" data-dir="1" data-icon="left"></button><span data-icon="aim"></span><button aria-label="Right" data-dir="0" data-icon="right"></button><b></b><button aria-label="Down" data-dir="3" data-icon="down"></button></div>
+<p class="hint sub">Hold to move or use arrow keys</p></section>
+<div class="divider"></div>
+<section><div class="row"><h2 data-icon="light">Night vision</h2><span id="modeLabel" class="modeLabel"></span></div>
+<div class="modes"><button data-mode="2" data-icon="auto">Auto</button><button data-mode="0" data-icon="sun">Day</button><button data-mode="1" data-icon="moon">Night</button></div><button id="lamp" class="lamp" data-icon="light" aria-pressed="false">Night light</button></section>
+<div class="divider"></div>
+<section><h2 data-icon="screen">Resolution</h2><select id="res" aria-label="Resolution"><option value="1080">1920 × 1080 · Full HD</option><option value="720">1280 × 720 · HD</option><option value="540">960 × 540</option><option value="360">640 × 360</option></select><p class="sub" style="margin-top:8px">Camera restarts when changed.</p></section>
+</aside></div>
+<footer><span id="rate"></span><span id="date"></span></footer>
+</section>
+<section id="setup" hidden>
+<div class="setupTitle"><div class="eyebrow">C201-WIFI · SETUP</div><h1>Connect to Wi-Fi</h1><p>Choose the 2.4 GHz network for the camera.</p></div>
+<form class="panel" id="form"><button type="button" id="mute"></button>
+<div class="row"><h2>Nearby networks</h2><small>Last scan</small></div><div id="nets"></div>
+<label for="ssid">Network name</label><input id="ssid" required maxlength="32" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Select a network or type its name">
+<label for="pass">Wi-Fi password</label><div class="pw"><input type="password" id="pass" maxlength="63" autocomplete="off" placeholder="Leave empty for open networks"><button type="button" id="show" aria-label="Show password" data-icon="eye"></button></div>
+<p id="message" role="status"></p><button id="join" class="primary" data-icon="right">Connect</button></form></section>
+<div id="notice" role="status" hidden></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s)
+const paths={lens:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 5l2-2',wifi:'M2 8q10-9 20 0M5 12q7-6 14 0M8.5 16q3.5-3 7 0M12 20h.1',refresh:'M20 10a8 8 0 1 0-1 7M20 4v6h-6',camera:'M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',silent:'M3 9h4l5-4v14l-5-4H3zM17 10l5 5m0-5-5 5',sound:'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12',expand:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',aim:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v5M12 18v5M1 12h5M18 12h5M12 12h.1',light:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 3v18M15 7v10M18 9v6',auto:'M4 12a8 8 0 0 1 15-4M20 4v5h-5M20 12a8 8 0 0 1-15 4M4 20v-5h5',sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',moon:'M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z',screen:'M3 5h18v12H3zM8 21h8M12 17v4',eye:'M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+all('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)))
+$('address').textContent=location.hostname
+let state={},notimer,timer,live=false,ctx,cursor=0,at=0,stopUntil=0,previous=0,dir=null,busy=0,again=0,holdTimer=0,pk=null
+function notify(s){clearTimeout(notimer);$('notice').hidden=false;$('notice').textContent=s;notimer=setTimeout(()=>$('notice').hidden=true,3400)}
+async function request(url,body){
+ const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),3200)
+ try{const r=await fetch('/'+url,{cache:'no-store',signal:ctrl.signal,...(body==null?{}:{method:'POST',headers:{'X-C201':'1'},body:String(body)})});if(!r.ok)throw Error();return r}finally{clearTimeout(t)}
+}
+function connected(on){
+ live=on;$('badge').classList.toggle('live',on);$('badge').textContent=on?'Live':'Waiting';$('connecting').hidden=on;$('snap').disabled=!on
+ if(!on)$('connecting').textContent=Date.now()<stopUntil?'Camera restarting…':'Waiting for video…'
+}
+let blob,seq=0
+async function frame(){
+ clearTimeout(timer);const id=++seq
+ if(document.hidden||state.setup)return
+ try{
+  const b=await (await request('frame.jpg?'+Date.now())).blob()
+  if(id!==seq||!b.type.startsWith('image/'))throw Error()
+  const link=URL.createObjectURL(b),pic=new Image();pic.src=link
+  try{await pic.decode()}catch(e){URL.revokeObjectURL(link);throw e}
+  if(id!==seq){URL.revokeObjectURL(link);return}
+  $('video').src=link;if(blob)URL.revokeObjectURL(blob);blob=link;connected(true)
+ }catch{if(id!==seq)return;connected(false)}
+ timer=setTimeout(frame,live?15:1200)
+}
+function update(s){
+ state=s;$('quality').textContent=s.h+'p';$('modeLabel').textContent=s.night===1?'Night':s.night===0?'Day':''
+ if(Date.now()>stopUntil&&document.activeElement!==$('res'))$('res').value=s.h
+ all('[data-mode]').forEach(b=>{let yes=+b.dataset.mode===s.mode;b.classList.toggle('on',yes);b.setAttribute('aria-pressed',yes)})
+ $('mute').innerHTML=icon(s.mute?'sound':'silent')+(s.mute?'Unmute voice':'Mute voice')
+ $('audio').disabled=!s.mic
+ $('rate').textContent=s.motor?'Broadcasting on local network':'Waiting for motor connection';$('lamp').classList.toggle('on',!!s.lamp);$('lamp').setAttribute('aria-pressed',!!s.lamp);$('lamp').innerHTML=icon('light')+(s.lamp?'Night light on':'Night light off')
+}
+async function poll(){
+ try{
+ const s=await (await request('state')).json()
+ if(state.setup!==undefined&&state.setup!==s.setup){location.reload();return}
+ if(previous&&s.frames<previous){stopUntil=0;$('res').disabled=false}
+ previous=s.frames;update(s)
+ if(Date.now()>stopUntil)$('res').disabled=false
+ }catch{if(!state.setup)connected(false)}
+}
+$('snap').onclick=()=>{if(!live)return;let a=document.createElement('a');a.href=blob;a.download='C201-'+Date.now()+'.jpg';a.click()}
+$('reload').onclick=()=>{stopUntil=0;poll();frame()}
+$('expand').onclick=async()=>{const v=$('viewer');if(document.fullscreenElement)return document.exitFullscreen();if(v.classList.contains('full'))return v.classList.remove('full');try{await v.requestFullscreen()}catch{v.classList.add('full')}}
+function S(b,ka){if(busy){again=b;return}busy=1;(ka?fetch('/ptz',{method:'POST',headers:{'X-C201':'1'},body:b,keepalive:1}):request('ptz',b)).catch(()=>{}).finally(()=>{busy=0;if(again){let x=again;again=0;S(x,x==='S')}})}
+function R(){if(dir===null)return;dir=null;clearInterval(holdTimer);all('[data-dir]').forEach(x=>x.classList.remove('active'));S('S',1)}
+function P(b){clearInterval(holdTimer);dir=b.dataset.dir;all('[data-dir]').forEach(x=>x.classList.toggle('active',x===b));S(dir);holdTimer=setInterval(()=>{if(dir!==null)S(dir)},200)}
+all('[data-dir]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);P(b)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>R();b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail){P(b);setTimeout(R,110)}}})
+const keys=['ArrowRight','ArrowLeft','ArrowUp','ArrowDown']
+onkeydown=e=>{if(e.key==='Escape')$('viewer').classList.remove('full');if(state.setup||e.target.matches('input,select'))return;let n=keys.indexOf(e.key);if(n>=0){e.preventDefault();if(pk===null){pk=n;P(document.querySelector('[data-dir="'+n+'"]'))}}}
+onkeyup=e=>{let n=keys.indexOf(e.key);if(n>=0&&pk===n){pk=null;R()}}
+onblur=onpagehide=onbeforeunload=()=>{pk=null;R()}
+all('[data-mode]').forEach(b=>b.onclick=async()=>{try{await request('mode',b.dataset.mode);await poll()}catch{notify('Could not change night mode')}})
+$('lamp').onclick=async()=>{try{await request('lamp',1-(state.lamp||0));await poll()}catch{notify('Could not change night light')}}
+$('res').onchange=async e=>{let v=e.target.value;e.target.disabled=true;stopUntil=Date.now()+45000;try{await request('res',v);connected(false);notify('Saving resolution. Stream will return automatically.')}catch{stopUntil=0;e.target.disabled=false;notify('Could not save setting')}}
+async function listen(c){
+ if(ctx!==c)return
+ try{
+ let data=await(await request('audio?'+cursor)).arrayBuffer()
+ if(ctx!==c)return
+ cursor=new DataView(data).getUint32(0,true)
+ let pcm=new Int16Array(data,4)
+ if(pcm.length){
+  let b=c.createBuffer(1,pcm.length,16000),a=b.getChannelData(0)
+  pcm.forEach((v,i)=>a[i]=v/32768)
+  const s=c.createBufferSource();s.buffer=b;s.connect(c.destination)
+  if(at<c.currentTime||at>c.currentTime+.65)at=c.currentTime+.13
+  s.start(at);at+=b.duration
+ }
+ }catch{cursor=0}
+ setTimeout(()=>listen(c),95)
+}
+$('audio').onclick=async()=>{
+ if(ctx){let c=ctx;ctx=null;c.close()}else{try{ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();cursor=at=0;listen(ctx)}catch{ctx=null;notify('Browser could not start audio')}}
+ $('audio').classList.toggle('on',!!ctx);$('audio').innerHTML=icon(ctx?'sound':'silent')+'<span>'+(ctx?'Sound on':'Sound off')+'</span>';$('audio').setAttribute('aria-label',ctx?'Turn sound off':'Turn sound on')
+}
+document.onvisibilitychange=()=>{if(document.hidden){pk=null;R();if(ctx)$('audio').click()}else{poll();frame()}}
+function decode(s){let bytes=[];for(let i=0;i<s.length;i++){if(s[i]==='\\'&&s[i+1]==='x'){bytes.push(parseInt(s.slice(i+2,i+4),16));i+=3}else if(s[i]==='\\'){bytes.push(s.charCodeAt(++i))}else bytes.push(s.charCodeAt(i))}return new TextDecoder().decode(new Uint8Array(bytes))}
+async function networks(){
+ let rows=(await(await request('networks')).text()).split('\n').slice(1).map(l=>l.split('\t')).filter(a=>a[4]).sort((a,b)=>b[2]-a[2]),seen=new Set()
+ for(const r of rows){
+  const name=decode(r[4]);if(seen.has(name))continue;seen.add(name)
+  const b=document.createElement('button');b.type='button';b.className='net';b.innerHTML=icon('wifi')+'<span></span><small></small>'
+  b.querySelector('span').textContent=name;b.querySelector('small').textContent=(/WPA|WEP|RSN/.test(r[3])?'':'Open · ')+(r[2]>-61?'Strong':r[2]>-74?'Medium':'Weak')
+  b.onclick=()=>{all('.net').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('ssid').value=name;$('pass').value='';$('pass').focus()}
+  $('nets').append(b)
+ }
+}
+$('show').onclick=()=>{let show=$('pass').type==='password';$('pass').type=show?'text':'password';$('show').setAttribute('aria-label',show?'Hide password':'Show password')}
+$('mute').onclick=async()=>{try{await request('mute',1-state.mute);await poll()}catch{notify('Could not change voice setting')}}
+$('form').onsubmit=async e=>{
+ e.preventDefault();let name=$('ssid').value,p=$('pass').value,n=new TextEncoder()
+ if(n.encode(name).length>32||p&&(n.encode(p).length<8||n.encode(p).length>63)){ $('message').textContent='Check the network name and the 8–63 byte password.';return}
+ $('join').disabled=true
+ try{await request('join',name+'\n'+p);$('pass').value='';$('message').textContent='Trying to connect. Connect your phone to the selected network. Open the router page to find the camera IP address. If it fails, reconnect to c201-wifi.'}catch{$('message').textContent='Could not send connection request.'}
+ setTimeout(()=>$('join').disabled=false,30000)
+}
+async function init(){
+ await poll()
+ if(state.setup===undefined){notify('Waiting for camera…');setTimeout(init,1800);return}
+ $(state.setup?'setup':'monitor').hidden=false
+ if(state.setup){if(state.bad)$('message').textContent='Connection failed. Check the network name and password.';networks().catch(()=>{})}
+ else frame()
+ setInterval(()=>{if(!document.hidden)poll()},3000)
+}
+function tick(){const now=new Date();$('clock').textContent=now.toLocaleTimeString('en-GB');$('date').textContent=now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+tick();setInterval(tick,1000);init()
+</script></html>
