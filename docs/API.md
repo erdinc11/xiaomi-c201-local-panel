@@ -1,18 +1,18 @@
-# HTTP API reference
+# HTTP API referansı
 
-The camera runs a small HTTP/1.0 server on port `:80` with one thread per connection. All paths are under the same origin.
+Kamera `:80` portunda küçük, tek iş parçacıklı bağlantı başına işleyen bir HTTP/1.0 sunucusu çalıştırır. Tüm yollar aynı kök altındadır.
 
-## Common rules
+## Ortak kurallar
 
-- **Base URL:** `http://CAMERA_IP/`
-- **POST header:** `X-C201: 1` is required; requests without it are rejected.
-- **Response body:** `OK` for successful POST requests, `NO` for bad requests (HTTP 400).
-- **Body limit:** At most 160 bytes; `Content-Length` must match the exact body length.
-- **Response headers:** `Cache-Control: no-store`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Resource-Policy: same-origin`, `Content-Length`, `Connection: close`.
-- **No authentication.** `X-C201: 1` only prevents accidental form POSTs from browsers; it is not a security boundary. Use the camera only on a trusted local network.
-- CORS headers are not sent; the API is used by the same-origin panel.
+- **Taban URL:** `http://KAMERA_IP/`
+- **POST başlığı:** `X-C201: 1` başlığı zorunludur; yoksa istek reddedilir.
+- **Yanıt gövdesi:** Başarılı POST'larda `OK`, hatalı isteklerde `NO` (HTTP 400).
+- **İstek gövdesi sınırı:** En fazla 160 bayt; `Content-Length` tam olarak gövde uzunluğu olmalıdır.
+- **Yanıt başlıkları:** `Cache-Control: no-store`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Resource-Policy: same-origin`, `Content-Length`, `Connection: close`.
+- **Kimlik doğrulama yoktur.** `X-C201: 1` yalnızca tarayıcı formlarının yanlışlıkla POST atmasını engellemeye yönelik bir işarettir; güvenlik sınırı değildir. Kamera yalnızca güvenilir yerel ağda kullanılmalıdır.
+- CORS başlığı gönderilmez; API aynı kökenli panel tarafından kullanılır.
 
-Example:
+Örnek:
 
 ```sh
 curl -s http://192.168.1.6/state
@@ -20,145 +20,145 @@ curl -s -X POST -H 'X-C201: 1' --data '0d' http://192.168.1.6/ptz
 curl -s -X POST -H 'X-C201: 1' --data 'S'  http://192.168.1.6/ptz
 ```
 
-## GET endpoints
+## GET uçları
 
 ### `GET /`
 
-Returns the panel HTML (`/etc/panel.html`). In setup mode the same HTML shows the setup screen. `Content-Type: text/html; charset=utf-8`.
+Panel HTML'ini döndürür (`/etc/panel.html`). Kurulum modundaysa aynı HTML kurulum ekranını gösterir. `Content-Type: text/html; charset=utf-8`.
 
 ### `GET /state`
 
-Returns camera state as JSON.
+Kamera durumunu JSON olarak döndürür.
 
 ```json
 {"setup":0,"bad":0,"mute":0,"h":1080,"mode":2,"night":0,"lamp":0,"mic":1,"motor":1,"samples":1000,"frames":100,"ao":0,"iq":38,"iqFail":0,"g60":0,"g80":1,"g81":0,"btn":1,"bn":0}
 ```
 
-| Field | Type | Meaning |
+| Alan | Tip | Anlamı |
 |---|---|---|
-| `setup` | 0/1 | Setup AP mode active (`/tmp/setup`) |
-| `bad` | 0/1 | Last Wi-Fi attempt failed (`/tmp/badwifi`) |
-| `mute` | 0/1 | Setup announcements muted (`/tmp/mute`) |
-| `h` | 360/540/720/1080 | Active resolution height |
-| `mode` | 0/1/2 | 0 day, 1 night, 2 auto |
-| `night` | -1/0/1 | Current sensor night state; -1 if not determined yet |
-| `lamp` | 0/1 | Software state of the IR lamp |
-| `mic` | 0/1 | Microphone capture started |
-| `motor` | 0/1 | `/bin/motor` helper ready |
-| `samples` | number | Total 16 kHz audio samples captured (counter) |
-| `frames` | number | Total JPEG frames captured (counter) |
-| `ao` | 0/1 | Audio output (announcements) started |
-| `iq` | number | Number of IQ groups applied |
-| `iqFail` | number | Number of failed IQ groups |
-| `g60` | -1/0/1 | Actual sysfs value of GPIO60 (IR lamp) |
-| `g80` | -1/0/1 | Actual value of GPIO80 (yellow status LED) |
-| `g81` | -1/0/1 | Actual value of GPIO81 (blue status LED) |
-| `btn` | 0/1 | Raw button level (GPIO44) |
-| `bn` | number | Current consecutive button press count |
+| `setup` | 0/1 | Kurulum AP modu etkin (`/tmp/setup`) |
+| `bad` | 0/1 | Son Wi-Fi denemesi başarısız (`/tmp/badwifi`) |
+| `mute` | 0/1 | Kurulum anonsu susturuldu (`/tmp/mute`) |
+| `h` | 360/540/720/1080 | Etkin çözünürlük yüksekliği |
+| `mode` | 0/1/2 | 0 gündüz, 1 gece, 2 otomatik |
+| `night` | -1/0/1 | Sensörün o anki gece durumu; henüz belirlenmediyse -1 |
+| `lamp` | 0/1 | IR lamba yazılımsal durumu |
+| `mic` | 0/1 | Mikrofon yakalama başlatıldı |
+| `motor` | 0/1 | `/bin/motor` yardımcısı hazır |
+| `samples` | sayı | Toplanan toplam 16 kHz ses örneği (sayaç) |
+| `frames` | sayı | Alınan toplam JPEG kare (sayaç) |
+| `ao` | 0/1 | Ses çıkışı (anons) başlatıldı |
+| `iq` | sayı | Uygulanan IQ grup sayısı |
+| `iqFail` | sayı | Başarısız IQ grubu sayısı |
+| `g60` | -1/0/1 | GPIO60 (IR lamba) gerçek sysfs değeri |
+| `g80` | -1/0/1 | GPIO80 (sarı durum LED'i) gerçek değeri |
+| `g81` | -1/0/1 | GPIO81 (mavi durum LED'i) gerçek değeri |
+| `btn` | 0/1 | Butonun ham seviyesi (GPIO44) |
+| `bn` | sayı | Mevcut ardışık buton basış sayacı |
 
 ### `GET /frame.jpg`
 
-Returns the latest JPEG frame as `image/jpeg`. If the latest frame is older than 3 seconds or no frame exists, it returns `503` with an empty body.
+Son JPEG kareyi `image/jpeg` olarak döndürür. Son kare 3 saniyeden eskiyse veya hiç kare yoksa `503` ve boş gövde döner.
 
 ### `GET /audio?start=N`
 
-Returns the live audio stream:
+Canlı ses akışını döndürür:
 
-- First 4 bytes: little-endian (`LE`) 32-bit unsigned **absolute sample counter** (pass this back as `start` in the next request).
-- Remaining bytes: 16 kHz, mono, signed 16-bit LE PCM samples.
-- If `start=0` or `N` is invalid, it returns up to the latest 2400 samples; if the gap exceeds 8192 samples, it again returns the latest 2400 samples.
-- On error it may return an empty or short body; the panel resets `cursor=0` and retries.
+- İlk 4 bayt: küçük-endian (`LE`) 32-bit işaretsiz **mutlak örnek sayacı** (bir sonraki istekte `start` olarak kullanılır).
+- Devamı: 16 kHz, mono, işaretli 16-bit LE PCM örnekleri.
+- `start=0` veya `N` geçersizse son 2400 örneğe kadar döner; aradaki fark 8192 örneği aşarsa yine son 2400 örnek döner.
+- Hata durumunda boş gövde veya kısa veri dönebilir; panel `cursor=0` ile tekrar başlar.
 
 ### `GET /networks`
 
-Meaningful only in setup mode. Returns `wpa_cli scan_results` as `text/plain; charset=utf-8`. Lines are tab-separated:
+Yalnızca kurulum modunda anlamlıdır. `wpa_cli scan_results` çıktısını `text/plain; charset=utf-8` olarak döndürür. Satırlar sekme ile ayrılmıştır:
 
 ```text
 bssid   frequency   signal_dbm   flags   ssid
-aa:bb:cc:dd:ee:ff   2437   -57   [WPA2-PSK-CCMP][ESS]   \x4c\x69\x76\x69\x6e\x67
+aa:bb:cc:dd:ee:ff   2437   -57   [WPA2-PSK-CCMP][ESS]   \x53\x61\x6c\x6f\x6e
 ```
 
-SSID bytes are escaped as `\xNN` UTF-8 bytes; the panel decodes them. In normal mode the file is missing and the endpoint returns `400 NO`.
+SSID, `\xNN` biçiminde kaçışlanmış UTF-8 baytlarıdır; panel bunları çözer. Normal modda dosya bulunamazsa `400 NO` döner.
 
-### Other GET paths
+### `GET /audio`, `GET /frame.jpg` dışındaki yollar
 
-Unknown paths return `400 NO`. In setup mode, all GET requests other than `/networks` return the panel HTML (`/` and other paths).
+GET ile bilinmeyen bir yol istenirse `400 NO` döner. Kurulum modunda `GET /networks` dışındaki tüm GET'ler panel HTML'ini döndürür (`/` ve diğer yollar).
 
-## POST endpoints
+## POST uçları
 
-POST requests accept the control endpoints below only when **setup mode is off**. In setup mode only `/join` and `/mute` are accepted; other POST requests return `400 NO`.
+POST istekleri yalnızca **kurulum modu kapalıyken** aşağıdaki kontrol uçlarını kabul eder. Kurulum modundayken yalnızca `/join` ve `/mute` geçerlidir; diğer POST'lar `400 NO` döner.
 
 ### `POST /ptz`
 
-The body is 1 or 2 bytes:
+Gövde 1 veya 2 bayttır:
 
-| Body | Meaning |
+| Gövde | Anlamı |
 |---|---|
-| `S` | Stop |
-| `0` | Right |
-| `1` | Left |
-| `2` | Up |
-| `3` | Down |
-| `0..3` + speed character | Direction with a speed for that move |
+| `S` | Dur |
+| `0` | Sağ |
+| `1` | Sol |
+| `2` | Yukarı |
+| `3` | Aşağı |
+| `0..3` + hız karakteri | Yön ve o hareket için hız |
 
-- The speed character is the second byte: `0..7` built-in speeds, `a..h` overclock (a=160, b=140, c=120, **d=100**, e=80, f=60, g=40, h=20 register C value; base speed 6). If omitted, the saved default speed (`/mnt/data/c201.ptzspeed`) is used.
-- The installed default is `d`. The fastest reliable level is `d`; levels `e..h` did not move in testing and are not recommended.
-- A move command returns `OK` after the motor helper acknowledges with `Y`. If the motor is not ready it returns `400 NO`.
-- The motor helper stops automatically **500 ms** after the last command for safety. A single `curl` command therefore moves for at most ~500 ms; the panel repeats the command every 200 ms while held and sends `S` on release.
-- Each new movement wakes the driver and re-applies the speed (the driver sleeps after `stop`).
+- Hız karakteri ikinci bayttır: `0..7` yerleşik hızlar, `a..h` overclock (a=160, b=140, c=120, **d=100**, e=80, f=60, g=40, h=20 register C değeri; taban hız 6). İkinci karakter verilmezse kayıtlı varsayılan hız (`/mnt/data/c201.ptzspeed`) kullanılır.
+- Kurulu varsayılan hız `d`'dir. En hızlı güvenilir seviye `d`'dir; `e..h` seviyelerinde hareket gözlenmediği için önerilmez.
+- Hareket komutu motor yardımcısından onay (`Y`) alınınca `OK` döner. Motor hazır değilse `400 NO` döner.
+- Motor yardımcısı son komuttan **500 ms** sonra güvenlik amacıyla durur. Tek bir `curl` komutu bu yüzden en fazla ~500 ms hareket eder; panel basılı tutarken 200 ms'de bir komutu tekrarlar ve bırakınca `S` gönderir.
+- Her yeni hareket başlangıcında sürücü uyandırılıp hız yeniden uygulanır (sürücü `stop` sonrası uykuya geçer).
 
 ### `POST /speed`
 
-Send one character: `0..7` or `a..h`. The value is written to `/mnt/data/c201.ptzspeed` and used by later `/ptz` commands without an explicit speed. An invalid body or write error returns `400 NO`; it does not start movement.
+Tek karakter gönderin: `0..7` veya `a..h`. Değer `/mnt/data/c201.ptzspeed` dosyasına yazılır ve sonraki hız içermeyen `/ptz` komutlarında kullanılır. Geçersiz gövde veya yazma hatası `400 NO` döndürür; hareket başlatmaz.
 
 ### `POST /mode`
 
-One character: `0` day, `1` night, `2` auto.
+Tek karakter: `0` gündüz, `1` gece, `2` otomatik.
 
-- The preference is written to `/mnt/data/c201.mode`.
-- The lamp follows the mode: day `lamp=0`, night `lamp=1`, auto uses the current `night` state (`night==1` → 1).
-- Sending the same mode again returns `OK` without rewriting the file, but still updates the lamp.
+- Tercih `/mnt/data/c201.mode` dosyasına yazılır.
+- Lamba moda göre güncellenir: gündüz `lamp=0`, gece `lamp=1`, otomatikte o anki `night` durumuna göre (`night==1` ise 1).
+- Aynı mod tekrar gönderilirse dosyaya yazmadan `OK` döner.
 
 ### `POST /lamp`
 
-One character: `0` off, `1` on. Drives GPIO60 and writes `/mnt/data/c201.lamp`. Both valid values return `OK`.
+Tek karakter: `0` kapat, `1` aç. GPIO60'ı sürer ve `/mnt/data/c201.lamp` dosyasına yazar. Geçerli her iki değer `OK` döner.
 
 ### `POST /res`
 
-Resolution height: `360`, `540`, `720` or `1080` as text (e.g. body `1080`).
+Çözünürlük yüksekliği: `360`, `540`, `720` veya `1080` (metin olarak; örn. gövde `1080`).
 
-- If the height is already active, it returns `OK` and does not reboot.
-- Otherwise the value is written to `/mnt/data/c201.try`, `OK` is sent, and the camera reboots after about 0.5 seconds.
-- On boot, if 5 JPEG frames arrive at the new height, `/mnt/data/c201.height` is updated; if no frame arrives within 13 seconds, the camera returns to the previous saved height. If that saved height also fails, it falls back to 360p.
-- Invalid values return `400 NO`.
+- Aynı yükseklik etkinse `OK` döner ve yeniden başlatma yapmaz.
+- Değer `/mnt/data/c201.try` dosyasına yazılır, `OK` gönderilir, yaklaşık 0,5 saniye sonra kamera yeniden başlar.
+- Açılışta yeni yükseklikle 5 JPEG kare alınırsa `/mnt/data/c201.height` güncellenir; 13 saniyede kare gelmezse kamera önceki kayıtlı yüksekliğe döner. Kayıtlı yükseklik de açılamazsa 360p'ye düşülür.
+- Geçersiz değer `400 NO` döndürür.
 
-### `POST /join` (setup mode only)
+### `POST /join` (yalnızca kurulum modu)
 
-Body: `SSID\npassword` (a real newline character, not the two characters `\n`).
+Gövde: `SSID\nparola` (gerçek satır sonu karakteri, `\n` değil).
 
-- SSID must be 1–32 bytes; any byte is accepted and written as hex (`ssid=...`) in the wpa_supplicant configuration.
-- The password can be empty (open network) or 8–63 bytes; it must not contain CR. Open networks get `key_mgmt=NONE`, others get `psk="..."`.
-- On success the temporary configuration is written to `/tmp/trial` and `OK` is returned; `c201net` picks up the network for a trial. The connection result is shown asynchronously when the panel reloads.
-- Returns `400 NO` outside setup mode.
+- SSID 1–32 bayt olmalıdır; herhangi bir bayt kabul edilir ve wpa_supplicant yapılandırmasına onaltılık (`ssid=...`) yazılır.
+- Parola boş (açık ağ) veya 8–63 bayt olabilir; CR içeremez. Açık ağda `key_mgmt=NONE`, aksi halde `psk="..."` yazılır.
+- Başarılıysa geçici yapılandırma `/tmp/trial` dosyasına yazılır ve `OK` döner; `c201net` bu ağı denenmek üzere alır. Bağlantı sonucu asenkron olarak panelin yeniden yüklenmesiyle görülür.
+- Kurulum modu dışında `400 NO`.
 
-### `POST /mute` (setup mode only)
+### `POST /mute` (yalnızca kurulum modu)
 
-Body `1` creates `/tmp/mute`; any other value removes it (announcements enabled). Returns `400 NO` outside setup mode.
+Gövde `1` ise `/tmp/mute` oluşturulur, diğer değerlerde silinir (anons açılır). Kurulum modu dışında `400 NO`.
 
-## Status and error summary
+## Durum ve hata özetleri
 
-| Status | Meaning |
+| Durum | Anlamı |
 |---|---|
-| `200 OK` + `OK` | POST succeeded |
-| `400 Error` + `NO` | Invalid body/path, missing `X-C201: 1`, motor not acknowledged or mode not allowed |
-| `503 Error` + empty | No valid JPEG frame yet or frame older than 3 seconds |
+| `200 OK` + `OK` | POST başarılı |
+| `400 Error` + `NO` | Geçersiz gövde/yol, eksik `X-C201: 1`, motor onayı yok veya izin verilmeyen mod |
+| `503 Error` + boş | Geçerli JPEG kare yok (henüz açılmamış veya 3 saniyeden eski) |
 | `200` + HTML | Panel (GET `/`) |
-| `200` + binary | JPEG or audio stream |
+| `200` + boş olmayan ikili | JPEG veya ses akışı |
 
-## Small notes
+## Küçük notlar
 
-- The server uses HTTP/1.0 and closes the connection on every response (`Connection: close`).
-- One thread is created per connection; slow clients do not block other requests. The output buffer is locked.
-- The request header buffer is 4096 bytes; longer requests are not processed.
-- POST bodies cannot contain embedded NUL bytes (`strlen(body) == n` check).
-- The panel sends POST requests with `fetch`; do not forget the `X-C201: 1` header.
+- Sunucu HTTP/1.0 kullanır ve her yanıtta bağlantıyı kapatır (`Connection: close`).
+- Bağlantı başına bir iş parçacığı açılır; yavaş istemciler diğer istekleri kilitlemez. Çıktı tamponu kilitlidir.
+- İstek başlığı tamponu 4096 bayttır; daha uzun istekler işlenmez.
+- `POST` gövdesinde gömülü NUL baytı olamaz (`strlen(body) == n` kontrolü).
+- Panel `POST` isteklerini `fetch` ile gönderir; `X-C201: 1` başlığını unutmayın.

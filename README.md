@@ -3,195 +3,196 @@
 
   <h1>Xiaomi C201 · Local Camera Panel</h1>
 
-  <p><strong>Cloud-free, account-free and fully local camera panel.</strong><br>
-  1080p live view, responsive PTZ, night vision, IR lamp, Wi-Fi setup AP and voice announcements in one web interface.</p>
+  <p><strong>Bulutsuz, hesapsız ve tamamen yerel ağda çalışan modern kamera paneli.</strong><br>
+  1080p canlı görüntü, tepkisel PTZ, gece görüşü, IR lamba, Wi-Fi kurulum AP'si ve sesli anons — tek bir web arayüzünde.</p>
 
   <p>
-    <img alt="100% Local" src="https://img.shields.io/badge/100%25-Local-171717?style=flat-square">
+    <img alt="100% Local" src="https://img.shields.io/badge/100%25-Yerel-171717?style=flat-square">
     <img alt="C201" src="https://img.shields.io/badge/Xiaomi-C201-171717?style=flat-square">
     <img alt="1080p JPEG" src="https://img.shields.io/badge/1080p-JPEG-171717?style=flat-square">
-    <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-171717?style=flat-square">
+    <img alt="MIT License" src="https://img.shields.io/badge/Lisans-MIT-171717?style=flat-square">
   </p>
 </div>
 
----
-
-## Why this project?
-
-The Xiaomi Smart Camera C201 ships as an account-bound, cloud-connected camera. This project turns it into an **independent local camera that runs on its own hardware**: the camera joins your Wi-Fi, serves its own web panel and keeps all video and control traffic on your local network. The goal is to keep older hardware useful without a cloud account and prevent it from becoming e-waste.
-
-- **One binary on the camera:** `c201web` (C, static ARM) handles HTTP, camera capture, PTZ, lamp, Wi-Fi and announcements.
-- **No external server:** no go2rtc, cloud bridge, account or internet connection is required.
-- **No SD card required:** firmware updates use UART + U-Boot.
-- **Reset-safe:** Wi-Fi settings live in `/mnt/data`; the setup AP passphrase is stored in the firmware image.
-
-> **Target hardware:** Xiaomi Smart Camera C201 · `C201-MAIN-01A-2` / `028005031` · SigmaStar SSC372 · SC2336P sensor · ATBM6062 Wi-Fi. Do not try this on other camera revisions.
-
-> **Documentation languages:** The project, firmware UI, comments, documentation and visuals are entirely in English. Turkish documentation is available on the [`tr` branch](https://github.com/erdinc11/xiaomi-c201-local-panel/tree/tr).
+> **Not:** Bu dal yalnızca Türkçe dokümantasyon içindir. Firmware arayüzü ve ana proje (`main` dalı) tamamen İngilizcedir; arayüzdeki düğme adları İngilizce olabilir.
+> İngilizce sürüm: [main dalı](https://github.com/erdinc11/xiaomi-c201-local-panel)
 
 ---
 
-## Features
+## Neden bu proje?
+
+Xiaomi Smart Camera C201, hesaplı ve bulut bağlantılı bir kamera olarak geliyor. Bu proje, cihazı **kendi donanımı üzerinde çalışan bağımsız bir yerel kameraya** dönüştürüyor: kamera kendi Wi-Fi ağına bağlanır, kendi web panelini sunar ve görüntü/kontrol trafiği yalnızca yerel ağda kalır. Amaç, eski bir kamerayı bulut hesabına ihtiyaç duymadan tekrar kullanılabilir tutmak ve elektronik atığa dönüşmesini önlemek.
+
+- **Kamera içinde tek ikili:** `c201web` (C, statik ARM) HTTP sunucusu, kamera, PTZ, lamba, Wi-Fi ve anonsu yönetir.
+- **Dış sunucu yok:** go2rtc, bulut köprüsü, hesap veya internet bağlantısı gerekmez.
+- **SD kart gerekmez:** Firmware güncellemesi UART + U-Boot üzerinden yapılır.
+- **Sıfırlamaya dayanıklı:** Wi-Fi ayarları `/mnt/data` bölümünde kalır; kurulum ağı parolası imaj içinde sabittir.
+
+> **Hedef donanım:** Xiaomi Smart Camera C201 · `C201-MAIN-01A-2` / `028005031` · SigmaStar SSC372 · SC2336P sensör · ATBM6062 Wi-Fi. Başka kamera sürümlerinde denemeyin.
+
+---
+
+## Özellikler
 
 | | |
 |---|---|
-| **Live view** | On-camera JPEG stream: 1080p (1920×1080), 720p, 540p, 360p. Fetch loop with no extra streaming server. |
-| **PTZ control** | Four directions, 200 ms refresh while held, instant stop on release. Keyboard arrows and touch support. Overclock speed levels. |
-| **Night vision** | Day / Night / Auto; Auto switches with AE-based hysteresis and a cooldown. |
-| **IR night light** | On/off through GPIO60; synced with night mode and persistent on the device. |
-| **Wi-Fi setup** | `c201-wifi` setup AP (`192.168.1.1`), network scan, WPA2 connection and automatic STA switch. |
-| **Physical reset** | Press the device button 15 times with gaps under 2 seconds → saved network is deleted and the camera returns to the setup AP. |
-| **Voice announcements** | Speaks setup/address prompts in the setup AP and the camera IP address on the first online connection; includes a mute button. |
-| **Audio monitor** | Optional microphone stream played through Web Audio at 16 kHz PCM. |
-| **Snapshot & fullscreen** | Downloads the latest frame; fullscreen viewer. |
-| **Modern UI** | Neutral gray palette based on `#171717`, two screens that fit desktop 100dvh without scrolling, responsive mobile layout. |
-| **Lightweight management** | JSON state and controls for resolution, night mode, lamp, speed and announcements. |
+| **Canlı görüntü** | Kamera içi JPEG akışı: 1080p (1920×1080), 720p, 540p, 360p. Tarayıcıda gecikmesiz `fetch` döngüsü. |
+| **PTZ kontrol** | Dört yön, basılı tutunca 200 ms'de bir tazeleme, bırakınca anında duruş. Klavye okları ve dokunmatik destek. Overclock hız seviyeleri. |
+| **Gece görüşü** | Gündüz / Gece / Otomatik; otomatik mod AE bilgisine göre histerezisli geçiş yapar. |
+| **IR gece lambası** | GPIO60 üzerinden aç/kapa; modla senkron ve cihazda kalıcı. |
+| **Wi-Fi kurulumu** | Telefonla bağlanılan `c201-wifi` kurulum AP'si (`192.168.1.1`), ağ tarama, WPA2 bağlantısı ve otomatik STA geçişi. |
+| **Fiziksel sıfırlama** | Cihaz butonuna 2 saniye arayla 15 basış → kayıtlı ağ silinir, kamera kurulum AP'sine döner. |
+| **Sesli anons** | Kurulum ağında kısa anons/adres cümlesini, online bağlantıda IP adresini Türkçe sesle anons eder; susturma düğmesi vardır. |
+| **Sesli dinleme** | Mikrofon isteğe bağlı açılır; 16 kHz PCM Web Audio ile çalınır. |
+| **Fotoğraf & tam ekran** | Son kareyi indirir; tam ekran görünüm. |
+| **Modern arayüz** | `#171717` tabanlı nötr gri palet, masaüstünde 100dvh içine kaydırmasız sığan iki ekran, mobil uyumlu düzen. |
+| **Hafif yönetim** | API üzerinden durum, çözünürlük, mod, lamba, hız ve anons kontrolü. |
 
 ---
 
-## Screenshots
+## Ekran görüntüleri
 
-| Desktop — Day | Night vision + IR lamp |
+| Masaüstü — Gündüz | Gece görüşü + IR lamba |
 |:---:|:---:|
-| ![Desktop panel](assets/images/panel-desktop.png) | ![Night mode](assets/images/panel-night.png) |
+| ![Masaüstü panel](assets/images/panel-desktop.png) | ![Gece modu](assets/images/panel-night.png) |
 
-| Wi-Fi setup screen | Mobile view | Mobile setup |
+| Wi-Fi kurulum ekranı | Mobil görünüm | Mobil kurulum |
 |:---:|:---:|:---:|
-| ![Setup screen](assets/images/panel-setup.png) | ![Mobile panel](assets/images/panel-mobile.png) | ![Mobile setup](assets/images/panel-setup-mobile.png) |
+| ![Kurulum ekranı](assets/images/panel-setup.png) | ![Mobil panel](assets/images/panel-mobile.png) | ![Mobil kurulum](assets/images/panel-setup-mobile.png) |
 
-> The camera scene in the screenshots is a privacy-friendly illustration; it contains no real camera footage.
-
----
-
-## Animated demos
-
-### PTZ — hold to move, release to stop
-
-![PTZ demo](assets/gifs/ptz-demo.gif)
-
-### Night / day / auto + IR lamp
-
-![Mode and lamp demo](assets/gifs/modes-demo.gif)
-
-### Wi-Fi setup
-
-![Wi-Fi setup demo](assets/gifs/setup-demo.gif)
+> Ekran görüntülerindeki kamera sahnesi, gizlilik dostu bir illüstrasyondur; gerçek kamera kaydı içermez.
 
 ---
 
-## System architecture
+## Animasyonlu demolar
 
-![System architecture](assets/diagrams/architecture.png)
+### PTZ — basılı tut, anında dur
+
+![PTZ demosu](assets/gifs/ptz-demo.gif)
+
+### Gece / gündüz / otomatik + IR lamba
+
+![Mod ve lamba demosu](assets/gifs/modes-demo.gif)
+
+### Wi-Fi kurulumu
+
+![Wi-Fi kurulum demosu](assets/gifs/setup-demo.gif)
+
+---
+
+## Sistem mimarisi
+
+![Sistem mimarisi](assets/diagrams/architecture.png)
 
 ```text
-Phone / browser
-       │  HTTP (:80, local network only)
+Telefon / tarayıcı
+       │  HTTP (:80, yalnızca yerel ağ)
        ▼
 ┌───────────────────────────────┐
 │  Xiaomi C201                  │
 │  c201web  ── HTTP + JPEG + API│
 │  c201net  ── wpa_supplicant   │
-│  /bin/motor ── PTZ + IR filter│
-│  libdevice_hal ── sensor/ISP  │
+│  /bin/motor ── PTZ + IR filtre│
+│  libdevice_hal ── sensör/ISP  │
 └───────────────────────────────┘
 ```
 
 ---
 
-## Quick start
+## Hızlı başlangıç
 
-### 1. Connect the camera to your network
+### 1. Kamerayı ağa bağla
 
-On boot the camera tries its saved 2.4 GHz network. If it cannot connect, it scans nearby networks and starts the `c201-wifi` setup AP.
+Kamera açıldığında kayıtlı 2,4 GHz ağını dener. Bağlanamazsa çevreyi tarar ve `c201-wifi` kurulum ağına geçer.
 
-1. Connect your phone to `c201-wifi`. The passphrase is the value you put in `src/ap.conf` when building the image; the example file in this repository does not contain a real passphrase.
-2. If your phone warns that there is no internet, choose **Stay connected**.
-3. Open `http://192.168.1.1/` in the browser.
-4. Pick your network or type its name, enter the Wi-Fi password and press **Connect**.
-5. On success the camera saves the network in `/mnt/data/c201.net`. Find the camera's IP address on your router (e.g. `192.168.1.6`) and open `http://CAMERA_IP/` from a device on the same network.
+1. Telefonu `c201-wifi` ağına bağla. Parola, imajı derlerken `src/ap.conf` içine yazdığın değerdir (bu depodaki örnek dosyada gerçek parola yoktur).
+2. Telefon “internet yok” derse **Bağlı kal** seçeneğini seç.
+3. Tarayıcıda `http://192.168.1.1/` adresini aç.
+4. Ağını seç veya adını yaz, parolayı gir ve **Bağlan**'a bas.
+5. Bağlantı kurulunca kamera `/mnt/data/c201.net` dosyasına ağı kaydeder. Yönlendiricide kameranın aldığı IP adresini bul (örn. `192.168.1.6`) ve normal ağdaki telefon/bilgisayardan `http://KAMERA_IP/` adresini aç.
 
-The **Mute voice** button on the setup screen silences the setup announcements.
+Kurulum ekranındaki **Anonsu sustur** düğmesi, kurulum sırasındaki sesli anonsları kapatır.
 
-### 2. Reset Wi-Fi (15 presses)
+### 2. Wi-Fi'yi sıfırla (15 basış)
 
-Press the device button (GPIO44) **15 times** with less than 2 seconds between presses. The camera deletes `/mnt/data/c201.net`, reboots and returns to the `c201-wifi` setup AP. The reset marker is cleared after a successful setup.
+Cihaz butonuna (GPIO44) 2 saniyeden kısa aralıklarla **15 kez** bas. Kamera `/mnt/data/c201.net` dosyasını siler, yeniden başlar ve tekrar `c201-wifi` kurulum ağına geçer. Başarılı bir kurulumdan sonra sıfırlama işareti temizlenir.
 
-### 3. Use the panel
+### 3. Paneli kullan
 
-| Control | How it works |
+| Kontrol | Nasıl? |
 |---|---|
-| Direction | Hold one of the four direction buttons or use the arrow keys (`← ↑ → ↓`). It stops immediately on release. |
-| Photo | **Take photo** downloads the latest JPEG frame. |
-| Fullscreen | Button at the bottom right; press `Esc` to leave. |
-| Sound | **Sound off/on** starts or stops the microphone stream. |
-| Night vision | **Auto / Day / Night** buttons. |
-| Night light | **Night light** button toggles the IR LED (GPIO60). |
-| Resolution | Changing the selection restarts the camera; the value is persisted after 5 frames and falls back on failure. |
-| Connection | `/state` is polled every 3 seconds; if the stream drops the panel switches back to waiting automatically. |
+| Yön | Dört yön düğmesine basılı tut veya klavye okları (`← ↑ → ↓`). Bırakınca anında durur. |
+| Fotoğraf | **Fotoğraf çek** son JPEG kareyi indirir. |
+| Tam ekran | Sağ alttaki büyüteç düğmesi; `Esc` ile çıkılır. |
+| Ses | **Ses kapalı/açık** düğmesi; mikrofon akışını başlatır/durdurur. |
+| Gece görüşü | **Otomatik / Gündüz / Gece** düğmeleri. |
+| Gece lambası | **Gece lambası** düğmesi IR LED'i (GPIO60) açar/kapatır. |
+| Çözünürlük | Seçim değişince kamera yeniden başlar; 5 kare alınınca ayar kalıcı olur, açılamazsa eski değere döner. |
+| Bağlantı | 3 saniyede bir `/state` yoklanır; yayın koparsa panel otomatik beklemeye geçer. |
 
 ---
 
-## UART connection and pinout
+## UART bağlantısı ve pinler
 
-Firmware installation needs a 3.3V USB-TTL adapter connected to three UART pads on the back of the board. **Do not connect VCC**; power the camera with its own adapter.
+Firmware yüklemek için kartın arkasındaki üç UART padine 3,3V USB-TTL adaptör bağlanır. **VCC bağlanmaz**; kamera kendi adaptörüyle beslenir.
 
-![UART pinout](assets/diagrams/uart-pinout.png)
+![UART pin şeması](assets/diagrams/uart-pinout.png)
 
-| Board back pad (top to bottom) | USB-TTL adapter | Note |
+| Kart arkası pad (yukarıdan aşağı) | USB-TTL adaptör | Not |
 |:---:|:---:|:---|
-| **GND** (top) | GND | Common ground |
-| **TX** (middle) | RXD | Data from camera (crossed) |
-| **RX** (bottom) | TXD | Data to camera (crossed) |
+| **GND** (üst) | GND | Ortak toprak |
+| **TX** (orta) | RXD | Kameradan gelen veri (çapraz) |
+| **RX** (alt) | TXD | Kameraya giden veri (çapraz) |
 
-- Settings: **115200 baud, 8N1, 3.3V TTL**
-- The adapter must be set to **3.3V** logic level.
-- U-Boot boots with `bootdelay=0`; to catch it, open the serial port, restart the camera and keep sending `Enter`.
-- If a PL2303 adapter stalls, rebind the driver:
+- Ayar: **115200 baud, 8N1, 3.3V TTL**
+- Adaptörde mutlaka **3.3V** seviye seçili olmalıdır.
+- U-Boot `bootdelay=0` ile gelir; yakalamak için seri port açıkken kamerayı yeniden başlatıp sürekli `Enter` gönderin.
+- PL2303 adaptör takılırsa sürücüyü yenilemek gerekebilir:
 
 ```sh
 echo 1-5:1.0 | sudo tee /sys/bus/usb/drivers/pl2303/unbind
-# wait 1 second
+# 1 saniye bekleyin
 echo 1-5:1.0 | sudo tee /sys/bus/usb/drivers/pl2303/bind
 ```
 
-Detailed pinout, U-Boot commands, partition table and SD-less flashing: **[docs/UART.md](docs/UART.md)**
+Ayrıntılı pin şeması, U-Boot komutları, bölüm tablosu ve SD'siz yükleme akışı: **[docs/UART.md](docs/UART.md)**
 
 ---
 
-## Installation
+## Kurulum
 
-> Building the source needs a compatible Linux build host, Zig 0.13.0 (`python -m ziglang`), `mksquashfs`, wpa_supplicant 2.11 + libnl-tiny binaries and the camera's base rootfs tree. The base rootfs tree and proprietary camera libraries are not included in this repository.
+> Kaynak kodu derlemek için uyumlu bir Linux derleme ortamı, Zig 0.13.0 (`python -m ziglang`), `mksquashfs`, wpa_supplicant 2.11 + libnl-tiny ikilileri ve kameranın temel rootfs ağacı gerekir. Temel rootfs ağacı ve tescilli kamera kütüphaneleri bu depoya dahil değildir.
 
-Step-by-step guide: **[docs/INSTALL.md](docs/INSTALL.md)**
+Adım adım kurulum: **[docs/KURULUM.md](docs/KURULUM.md)**
 
-Quick summary:
+Kısa özet:
 
 ```sh
-# 1) Build the application
+# 1) Uygulamayı derle
 cd src
-./build-web.sh                         # -> c201web (ARM, static)
-HW_DIR=/tmp/c201hw ./build-motor.sh    # -> motor   (uClibc, libdevice_hal)
+./build-web.sh                         # → c201web (ARM, statik)
+HW_DIR=/tmp/c201hw ./build-motor.sh    # → motor   (uClibc, libdevice_hal)
 
-# 2) Setup AP configuration (choose your own passphrase)
+# 2) Kurulum ağı ayarı (gerçek parolayı kendin belirle)
 cp ap.conf.example ap.conf && chmod 600 ap.conf
 
-# 3) Optional voice announcement pack (macOS say + ffmpeg)
+# 3) İsteğe bağlı sesli anons paketi (macOS say + ffmpeg)
 python3 ../tools/build_voice_pack.py ip.ulaw ../tools/voice.json.example
 
-# 4) Package the ROOTFS image (0x150000 bytes)
+# 4) ROOTFS imajını paketle (0x150000 bayt)
 BASE_ROOTFS=/tmp/c201fw/rootfs WPA_DIR=~/wpa_supplicant-2.11/wpa_supplicant \
   ../tools/pack-rootfs.sh
 ```
 
-### SD-less flashing with U-Boot
+### U-Boot ile SD'siz yükleme
 
-Catch the `moshontek #` prompt over UART while the camera boots. Classic sequence:
+Kamera açılırken UART'tan `moshontek #` istemi yakalanır. Klasik akış:
 
 ```text
 sf probe 0
 sf read 0x22000000 0x50000 0x150000
 crc32 0x22000000 0x150000
-# only the changed words of the image at 0x22000000 are patched with mw
+# 0x22000000'deki imajın yalnızca değişen sözcükleri mw ile yamalanır
 crc32 0x22000000 0x150000
 sf erase 0x50000 0x150000
 sf write 0x22000000 0x50000 0x150000
@@ -200,37 +201,37 @@ crc32 0x23000000 0x150000
 reset
 ```
 
-Helper that automates the proven flow:
+Proven akışı otomatikleştiren yardımcı:
 
 ```sh
-python3 tools/flash_rootfs_uart.py --old old-rootfs.bin --new c201-rootfs.bin \
+python3 tools/flash_rootfs_uart.py --old eski-rootfs.bin --new c201-rootfs.bin \
   --health-url http://192.168.1.6/state
 ```
 
-The script writes differing words with `mw`, verifies CRCs, erases and writes the partition, reads it back and resets the camera. See **[docs/UART.md](docs/UART.md)** for the full command reference and SD-card alternative.
+Bu betik fark sözcüklerini `mw` ile yazar, CRC'leri doğrular, bölümü silip yazar, geri okur ve kamerayı yeniden başlatır. Komutların ayrıntısı ve SD kart alternatifi için **[docs/UART.md](docs/UART.md)**.
 
 ---
 
 ## HTTP API
 
-All endpoints are on port `:80` on the camera. `POST` requests must include the `X-C201: 1` header; responses are `OK` or `NO`. The web panel uses the same API.
+Tüm uçlar kamera üzerindeki `:80` portundadır. `POST` isteklerinde `X-C201: 1` başlığı zorunludur; yanıtlar `OK` veya `NO` metnidir. Arayüz aynı API'yi kullanır.
 
-| Method | Path | Body / query | Description |
+| Metot | Yol | Gövde / Parametre | Açıklama |
 |:---:|---|---|---|
-| GET | `/` | — | Panel HTML (setup screen while in setup mode) |
-| GET | `/state` | — | JSON state |
-| GET | `/frame.jpg` | — | Latest JPEG frame (`503` if older than 3 s) |
-| GET | `/audio?start=N` | sample cursor | 4-byte LE cursor + 16 kHz mono PCM (s16le) |
-| GET | `/networks` | — | Network scan results in setup mode |
-| POST | `/ptz` | `0..3` + optional speed; `S` | Direction: 0 right, 1 left, 2 up, 3 down; `S` stop |
-| POST | `/speed` | single character | Saves default PTZ speed (`0..7`, `a..h`) |
-| POST | `/mode` | `0` / `1` / `2` | Day / Night / Auto; updates the lamp too |
-| POST | `/lamp` | `0` / `1` | Turns the IR night light on/off (GPIO60) |
-| POST | `/res` | `360`, `540`, `720`, `1080` | Changes resolution and restarts the camera |
-| POST | `/join` | `ssid\npassword` | Setup mode only: attempts Wi-Fi connection |
-| POST | `/mute` | `1` / `0` | Setup mode only: mutes/unmutes announcements |
+| GET | `/` | — | Panel HTML'i (kurulum modunda kurulum ekranı) |
+| GET | `/state` | — | JSON durum bilgisi |
+| GET | `/frame.jpg` | — | Son JPEG kare (3 sn'den eskiyse `503`) |
+| GET | `/audio?start=N` | örnek sayacı | 4 bayt LE sayaç + 16 kHz mono PCM (s16le) |
+| GET | `/networks` | — | Kurulum modunda ağ tarama sonuçları |
+| POST | `/ptz` | `0..3` + isteğe bağlı hız; `S` | Yön: 0 sağ, 1 sol, 2 yukarı, 3 aşağı; `S` dur |
+| POST | `/speed` | tek karakter | Varsayılan PTZ hızını kaydeder (`0..7`, `a..h`) |
+| POST | `/mode` | `0` / `1` / `2` | Gündüz / Gece / Otomatik; lambayı da günceller |
+| POST | `/lamp` | `0` / `1` | IR gece lambasını açar/kapatır (GPIO60) |
+| POST | `/res` | `360`, `540`, `720`, `1080` | Çözünürlük değiştirir ve kamerayı yeniden başlatır |
+| POST | `/join` | `ssid\nparola` | Yalnızca kurulum modunda: Wi-Fi bağlantısı dener |
+| POST | `/mute` | `1` / `0` | Yalnızca kurulum modunda: anonsu susturur/açar |
 
-Example `/state`:
+`/state` örneği:
 
 ```json
 {
@@ -242,73 +243,73 @@ Example `/state`:
 }
 ```
 
-Full field descriptions, status codes and `curl` examples: **[docs/API.md](docs/API.md)**
+Tam alan açıklamaları, hata kodları ve örnek `curl` komutları: **[docs/API.md](docs/API.md)**
 
 ---
 
-## PTZ speeds and technical notes
+## PTZ hızları ve teknik notlar
 
-- The second character of the `POST /ptz` body is the speed selector: `0..7` built-in speeds and `a..h` overclock levels. The default speed is stored in `/mnt/data/c201.ptzspeed`.
-- The highest built-in speed is `7`; the fastest reliable overclock level was measured as **`d`** (C=100, base speed 6). Levels `e..h` did not move the motor in testing.
-- The motor driver sleeps after `hal_motor_stop`, so `hal_motor_speed_set` is called again at the start of each movement.
-- The motor helper stops automatically if no command arrives for 500 ms; the panel refreshes the command every 200 ms while a direction is held.
-- Control requests run in separate threads; `TCP_NODELAY` is enabled and typical response time is 15–40 ms.
-- Reaching a mechanical stop can leave the image dark or empty; avoid long presses. If needed, `/res` restarts the motor driver.
+- `POST /ptz` gövdesinin ikinci karakteri hız seçicidir: `0..7` yerleşik hızlar, `a..h` overclock seviyeleri. Varsayılan hız `/mnt/data/c201.ptzspeed` dosyasında tutulur.
+- Yerleşik en yüksek hız `7`; en hızlı güvenilir overclock seviyesi **`d`** (C=100, hız 6 tabanı) olarak ölçüldü. `e..h` denemelerinde hareket gözlenmedi.
+- Sürücü `hal_motor_stop` sonrasında uykuya geçtiği için her hareket başlangıcında `hal_motor_speed_set` yeniden çağrılır.
+- Motor yardımcısı 500 ms komut gelmezse güvenlik amacıyla hareketi durdurur; panel basılı tutarken 200 ms'de bir komut yeniler.
+- Kontrol istekleri ayrı iş parçacıklarında işlenir; `TCP_NODELAY` açıktır, yanıt süresi tipik olarak 15–40 ms'dir.
+- Mekanik limite dayanıldığında görüntü kararabilir veya boş kalabilir; uzun basışlardan kaçının. Gerekirse `/res` ile yeniden başlatma motor sürücüsünü sıfırlar.
 
-Measurement tool: `C201_URL=http://192.168.1.6 python3 tools/measure_speed.py d 7`
+Ölçüm aracı: `C201_URL=http://192.168.1.6 python3 tools/measure_speed.py d 7`
 
 ---
 
-## Troubleshooting
+## Sorun giderme
 
-| Symptom | Likely cause / fix |
+| Belirti | Olası neden / çözüm |
 |---|---|
-| Panel does not open | The camera may be in setup AP mode; connect to `c201-wifi` and open `http://192.168.1.1/`, or find its current IP on the router. |
-| No networks during setup | The camera scans 2.4 GHz networks; 5 GHz networks are not listed. You can type the SSID manually. |
-| Wi-Fi connection fails | Make sure the password is 8–63 bytes (leave empty for open networks). After a failure the setup AP returns. |
-| Black/dark image | PTZ may be at a mechanical stop; reboot with `/res` or move in the opposite direction. |
-| IR lamp does not light | If `g60=1` is reported, the front LED/IR board connector or flex cable may be loose; inspect the connector. |
-| Status LED does not light | GPIO80=1 / GPIO81=0 are driven by software; the same connector/flex issue may apply. |
-| U-Boot prompt not caught | Open the serial port and send `Enter` continuously while power-cycling; rebind the PL2303 driver if needed. |
-| No voice announcements | A missing or corrupt `/etc/ip.ulaw` silently disables announcements; generate and package the pack with `tools/build_voice_pack.py`. |
-| `motor` not connected | `/bin/motor` or `libdevice_hal` may be missing; `/state` will show `motor:0`. |
+| Panel açılmıyor | Kamera kurulum AP'sinde olabilir; `c201-wifi` ağına bağlanıp `http://192.168.1.1/` adresini aç veya yönlendiricideki güncel IP'yi bul. |
+| Kurulumda ağ görünmüyor | Kamera 2,4 GHz tarar; 5 GHz ağları listelenmez. SSID'yi elle yazabilirsin. |
+| Wi-Fi bağlanmıyor | Parolanın 8–63 bayt olduğundan emin ol; açık ağda boş bırak. Bağlantı başarısızsa kurulum ağı yeniden açılır. |
+| Görüntü siyah / karanlık | PTZ mekanik limite dayanmış olabilir; `Bağlan` sonrası `/res` ile yeniden başlat veya farklı yöne hareket ettir. |
+| IR lamba yanmıyor | Yazılımda `g60=1` görünüyorsa ön LED/IR kartı konnektörü veya flex kablosu yerinden çıkmış olabilir; cihaz açıldıktan sonra kontrol edin. |
+| Durum LED'i yanmıyor | GPIO80=1 / GPIO81=0 yazılımsal olarak sürülür; aynı konnektör/flex kaynaklı olabilir. |
+| U-Boot yakalanmıyor | Seri portu açıp kamerayı güç döngüsüne sokarken sürekli `Enter` gönderin; PL2303 sürücüsünü unbind/bind ile yenileyin. |
+| Ses anonsu yok | İmajda `/etc/ip.ulaw` yoksa veya bozuksa anons sessizce devre dışı kalır; `tools/build_voice_pack.py` ile üretip paketleyin. |
+| `motor` bağlı değil | `/bin/motor` veya `libdevice_hal` eksik olabilir; `/state` içinde `motor:0` görünür. |
 
-More: **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**
+Daha fazlası: **[docs/SORUN-GIDERME.md](docs/SORUN-GIDERME.md)**
 
 ---
 
-## Project layout
+## Proje yapısı
 
 ```text
 .
 ├── assets/
-│   ├── diagrams/          # UART pinout, architecture diagram (SVG + PNG)
-│   ├── gifs/              # PTZ, modes, Wi-Fi setup demos
-│   └── images/            # Banner, screenshots
+│   ├── diagrams/          # UART pin şeması, mimari diyagram (SVG + PNG)
+│   ├── gifs/              # PTZ, modlar, Wi-Fi kurulum demoları
+│   └── images/            # Banner, ekran görüntüleri
 ├── docs/
-│   ├── API.md             # HTTP API reference
-│   ├── INSTALL.md         # Build, packaging, Wi-Fi setup
-│   ├── USAGE.md           # Panel usage and behavior
-│   ├── TROUBLESHOOTING.md # Common issues
-│   └── UART.md            # Pinout, U-Boot, SD-less firmware updates
+│   ├── API.md             # HTTP API referansı
+│   ├── KURULUM.md         # Derleme, paketleme, Wi-Fi ayarı
+│   ├── KULLANIM.md        # Panel kullanımı ve davranışlar
+│   ├── SORUN-GIDERME.md   # Sık karşılaşılan sorunlar
+│   └── UART.md            # Pin şeması, U-Boot, SD'siz firmware yükleme
 ├── src/
-│   ├── web.c              # HTTP server, camera, PTZ, lamp, audio, Wi-Fi
-│   ├── motor.c            # PTZ + IR filter helper
-│   ├── panel.src.html     # Editable UI source
-│   ├── panel.html         # Compact HTML installed on the camera
-│   ├── net.sh             # Wi-Fi setup / STA manager (c201net)
-│   ├── start.sh           # Boot script
-│   ├── dhcp.sh, pool      # Setup AP DHCP settings
-│   ├── ap.conf.example    # Setup AP example (change the passphrase)
-│   ├── mi.c, mi.h, iq_groups.h  # openlens-fw based camera layer
-│   └── build-*.sh         # Zig build scripts
-├── third_party/openlens-fw/  # MIT license and source notice
+│   ├── web.c              # HTTP sunucusu, kamera, PTZ, lamba, ses, Wi-Fi
+│   ├── motor.c            # PTZ + IR filtre yardımcısı
+│   ├── panel.src.html     # Düzenlenebilir arayüz kaynağı
+│   ├── panel.html         # Küçültülmüş, kameraya kurulan HTML
+│   ├── net.sh             # Wi-Fi kurulum / STA yönetimi (c201net)
+│   ├── start.sh           # Açılış betiği
+│   ├── dhcp.sh, pool      # Kurulum AP'si DHCP ayarları
+│   ├── ap.conf.example    # Kurulum ağı örneği (parola değiştirin)
+│   ├── mi.c, mi.h, iq_groups.h  # openlens-fw tabanlı kamera katmanı
+│   └── build-*.sh         # Zig derleme betikleri
+├── third_party/openlens-fw/  # MIT lisansı ve kaynak notu
 ├── tools/
-│   ├── pack-rootfs.sh     # squashfs ROOTFS packager
-│   ├── flash_rootfs_uart.py  # U-Boot + UART patch/flash helper
-│   ├── build_voice_pack.py   # ip.ulaw voice pack generator
-│   ├── measure_speed.py      # PTZ speed measurement
-│   └── voice.json.example    # Voice announcement example texts
+│   ├── pack-rootfs.sh     # squashfs ROOTFS paketleyici
+│   ├── flash_rootfs_uart.py  # U-Boot + UART yama/yükleme aracı
+│   ├── build_voice_pack.py   # ip.ulaw ses paketi üretici
+│   ├── measure_speed.py      # PTZ hız ölçümü
+│   └── voice.json.example    # Anons metinleri örneği
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -316,25 +317,30 @@ More: **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**
 
 ---
 
-## Security, limits and legal notes
+## Güvenlik, sınırlar ve yasal not
 
-- This project is **local maintenance and repair for your own device only**. The camera serves an unencrypted HTTP panel without authentication; keep it on a trusted local network and never expose it to the internet or shared networks.
-- No internet connection, Xiaomi account, cloud or mobile app is used at runtime. Personal Wi-Fi credentials and device keys are not included in this repository; keep your own values separate.
-- Flashing firmware is risky: a wrong image or wrong camera model can cause permanent damage. Take a full SPI flash backup before flashing.
-- This repository contains no real setup AP passphrase, voice recording or device key; `ap.conf.example` is only an example.
-- The camera scene in the visuals is an illustration; screenshots contain no personal camera footage.
-- Third-party components on the camera originate from `openlens-fw` (MIT); see `third_party/openlens-fw/`. This project is released under the MIT license.
+- Bu proje **yalnızca kendi cihazınız için yerel bakım/onarım** amacı taşır. Kamera yerel ağda HTTP (şifresiz) ve parolasız panel sunar; güvenilmeyen veya paylaşılan ağlara açmayın.
+- Internet bağlantısı, Xiaomi hesabı, bulut veya mobil uygulama kullanılmaz. Cihazdaki kişisel Wi-Fi bilgileri ve anahtarlar depoya dahil edilmemiştir; kendi kurulumunuzda bunları ayrı tutun.
+- Firmware yükleme risklidir: yanlış imaj veya yanlış cihaz kalıcı hasara yol açabilir. Yükleme öncesi tam SPI flash yedeği alın.
+- Bu depoda gerçek kurulum ağı parolası, ses kaydı veya cihaz anahtarı bulunmaz; `ap.conf.example` yalnızca örnektir.
+- Görsellerdeki kamera sahnesi bir illüstrasyondur; ekran görüntüleri gerçek bir kameradan alınmış kişisel görüntü içermez.
+- Kamera üzerindeki üçüncü taraf bileşenler `openlens-fw` (MIT) kaynaklıdır; ayrıntılar `third_party/openlens-fw/` altındadır. Bu proje MIT lisansıyla sunulur.
 
 ---
 
-## Documentation
+## Belgeler
 
-- [Installation and build](docs/INSTALL.md)
-- [Usage guide](docs/USAGE.md)
-- [HTTP API reference](docs/API.md)
-- [UART, U-Boot and firmware flashing](docs/UART.md)
-- [Troubleshooting](docs/TROUBLESHOOTING.md)
-- [Turkish documentation (`tr` branch)](https://github.com/erdinc11/xiaomi-c201-local-panel/tree/tr)
+- [Kurulum ve derleme](docs/KURULUM.md)
+- [Kullanım kılavuzu](docs/KULLANIM.md)
+- [HTTP API referansı](docs/API.md)
+- [UART, U-Boot ve firmware yükleme](docs/UART.md)
+- [Sorun giderme](docs/SORUN-GIDERME.md)
+
+---
+
+## English summary
+
+A fully local web panel for the Xiaomi Smart Camera C201 (`C201-MAIN-01A-2`). The camera serves its own 1080p JPEG stream, PTZ controls, night mode, IR lamp, Wi-Fi setup AP, physical 15-press reset and optional voice announcements — no cloud, account or external server. Firmware is built around a small static ARM binary, a squashfs rootfs and UART/U-Boot updates; no SD card is required. See the Turkish documentation for installation, UART pinout and API details.
 
 ## Credits
 
